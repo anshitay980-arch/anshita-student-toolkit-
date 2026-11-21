@@ -48,9 +48,11 @@
         button{
     display: inline-block;
     padding: 12px 28px;
-    background-color: #705E7B; /* Your new palette primary color */
+    background:  #70567B;
+    backdrop-filter:blur(12px);
+    border:1.5px solid rgba(255,255,255,0.7);
     color: #ffffff;
-    border: none;
+    border: #333333;
     border-radius: 12px;
     font-size: 16px;
     font-weight: 600;
@@ -75,14 +77,33 @@
    <h1 class="main-title">Student toolkit
    </h1>
    <h2 class="sub-title">For youngers</h2>
-   <a href="Dashboard.html">Get started</a>
+   <button href="Dashboard.html" id="start-btn">Get started</button>
    </div>
    <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
         .then(reg => console.log('Service Worker active!', reg))
-        .catch(err => console.log('Service Worker error:', err));
+        .catch(err => console.log('Service Worker error:', err)); 
     });
   }
+    const hour=new Date().getHours();
+     let greeting="";
+     let btnText="";
+     if(hour>=5 && hour<12)
+     {
+       greeting ="Good morning";
+       btnText="Start your morning";
+     }
+     if(hour>=12&&hour<17)
+     {
+       greeting ="Good afternoon";       btnText ="Continue studying";
+     }
+     else{
+       greeting ="Good evening";     btnText="Review Tonight";
+     }
+  document.getElementById("greeting-text").innerText=greeting+"🎉 Ready to manage everything systematically?";
+ document.getElementById("start-btn").innerText=btnText;
+</script>
+ 
 </script>
